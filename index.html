@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d56">
+<title>Radar Imobiliário Joinville</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#14202b;--muted:#5b6b7a;--line:#dfe5ec;--pri:#0f5e86;--pri-ink:#fff;--acc:#e3a008;--ok:#13804b;--warn:#b25e00;--bad:#c02d2d;--chip:#e8f1f7;--shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(15,40,60,.06);--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e151c;--card:#16212b;--ink:#e7eef5;--muted:#9fb0c0;--line:#283745;--pri:#4fb0e0;--pri-ink:#04131c;--chip:#1d3242;--shadow:0 1px 2px rgba(0,0,0,.4)}}
+:root[data-theme=dark]{--bg:#0e151c;--card:#16212b;--ink:#e7eef5;--muted:#9fb0c0;--line:#283745;--pri:#4fb0e0;--pri-ink:#04131c;--chip:#1d3242;--shadow:0 1px 2px rgba(0,0,0,.4)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--pri)}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:linear-gradient(120deg,#0f3d56,#0f5e86);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.top h1{font-size:20px;margin:0;letter-spacing:.2px}.top .sub{font-size:13px;opacity:.9}
+.top .acts{display:flex;flex-wrap:wrap;gap:6px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:7px 12px;cursor:pointer;min-height:38px}
+.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.top .btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+.top .btn.pri{background:#fff;color:#0f3d56}
+.btn:disabled{opacity:.55;cursor:default}
+.kpis{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.kpi{background:var(--chip);border-radius:10px;padding:6px 10px;font-size:13px}.kpi b{font-size:16px}
+.banner{margin:10px 16px 0;padding:10px 12px;border-radius:10px;background:#fff4d6;color:#5a4300;border:1px solid #f0d58a;font-size:14px}
+:root[data-theme=dark] .banner{background:#3a3014;color:#f5e3a8;border-color:#6b5717}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .banner{background:#3a3014;color:#f5e3a8;border-color:#6b5717}}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:14px;padding:14px 16px;align-items:start}
+aside.filtros{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow);position:sticky;top:10px;max-height:calc(100dvh - 20px);overflow:auto}
+.fg{border-top:1px solid var(--line);padding:10px 0}.fg:first-of-type{border-top:0}
+.fg>label,.fg>.lbl{display:block;font-weight:600;font-size:13px;margin-bottom:5px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+input[type=text],input[type=number],input[type=search],input[type=password],select{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:38px}
+.checks{display:flex;flex-wrap:wrap;gap:5px}
+.checks label{display:inline-flex;gap:5px;align-items:center;background:var(--chip);padding:4px 9px;border-radius:999px;font-size:13px;cursor:pointer}
+.checks input{margin:0}
+.blist{max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px;margin-top:6px;display:grid;gap:2px}
+.blist label{font-size:13px;display:flex;gap:6px;align-items:center}
+.tog{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+main{min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap;min-height:36px}
+.tab[aria-selected=true]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.count{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.ph{aspect-ratio:16/10;background:var(--chip) center/cover no-repeat;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .bdg{position:absolute;left:8px;top:8px;display:flex;gap:4px;flex-wrap:wrap}
+.fav{position:absolute;right:8px;top:8px;border:0;background:rgba(0,0,0,.45);color:#fff;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:18px}
+.fav[aria-pressed=true]{color:#ffd24a}
+.b{white-space:nowrap;font-size:11.5px;font-weight:700;padding:3px 7px;border-radius:6px;background:#fff;color:#0f3d56}
+.b.v{background:#0f5e86;color:#fff}.b.a{background:#6b3fa0;color:#fff}.b.n{background:#13804b;color:#fff}.b.r{background:#c02d2d;color:#fff}.b.g{background:#e3a008;color:#231a00}
+.cb{padding:10px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.price{font-size:20px;font-weight:800}.m2{font-size:12.5px;color:var(--muted);font-weight:500;margin-left:6px}
+.loc{font-size:14px;color:var(--muted)}
+.attrs{display:flex;flex-wrap:wrap;gap:4px 0;font-size:13.5px}.attrs span:not(:last-child)::after{content:'·';margin:0 7px;color:var(--muted)}
+.srcs{border-top:1px dashed var(--line);padding-top:6px;display:grid;gap:4px;font-size:13.5px}
+.src{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.ver{color:var(--ok);font-weight:700}.nver{color:var(--warn);font-weight:700}
+details summary{cursor:pointer;color:var(--pri);font-size:13.5px}
+.desc{font-size:13.5px;color:var(--muted);white-space:pre-line}
+.more{display:flex;justify-content:center;margin:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--chip);font-size:12.5px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:var(--r);max-height:75vh}
+.num{text-align:right;white-space:nowrap}
+.st{font-weight:700;padding:2px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.st.OK{background:#d9f2e4;color:#0c5a34}.st.Parcial{background:#fff0d1;color:#7a4b00}.st.Bloqueado,.st.Erro{background:#fde0e0;color:#8f1d1d}
+.st.Link,.st.Nao,.st.Sem,.st.Ainda{background:var(--chip);color:var(--ink)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.panel h3{margin:0 0 10px;font-size:16px}
+.bars{display:grid;gap:5px}
+.barrow{display:grid;grid-template-columns:minmax(80px,1.1fr) 1.4fr auto;gap:8px;align-items:center;font-size:13px}.barrow>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barrow .t{height:14px;background:var(--chip);border-radius:7px;overflow:hidden}.barrow .t i{display:block;height:100%;background:var(--pri)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+#mapa{height:70vh;min-height:380px;border-radius:var(--r);border:1px solid var(--line)}
+.clu{background:var(--pri);color:var(--pri-ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;border:3px solid rgba(255,255,255,.8);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.empty{padding:30px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:var(--r)}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);max-width:min(680px,94vw);width:100%;padding:0}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}.dh h2{font-size:17px;margin:0}
+.db{padding:14px;display:grid;gap:10px;max-height:72vh;overflow:auto}
+.hint{font-size:12.5px;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#14202b;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;max-width:92vw;display:none;z-index:9999}
+.mob{display:none}
+@media (max-width:900px){.layout{grid-template-columns:1fr;padding:10px}aside.filtros{position:fixed;inset:0 25% 0 0;max-width:360px;z-index:1000;max-height:none;border-radius:0;transform:translateX(-105%);transition:transform .2s}aside.filtros.open{transform:none}.mob{display:inline-flex}}
+@media (max-width:420px){aside.filtros{inset:0 8% 0 0}.top h1{font-size:18px}}
+@media (max-width:640px){.top{padding:10px 12px}.top .acts{gap:5px}.top .btn{padding:5px 9px;min-height:36px;font-size:14px}.kpis{flex-wrap:nowrap;overflow-x:auto;padding:8px 12px}.kpi{white-space:nowrap}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div id="radar">
+<header class="top">
+  <div><h1>Radar Imobiliário Joinville</h1><div class="sub" id="sub">Carregando…</div></div>
+  <div class="acts">
+    <button type="button" class="btn mob" id="btnFiltros" aria-controls="filtros">☰ Filtros</button>
+    <button type="button" class="btn pri" id="btnAtualizar">⟳ Atualizar agora</button>
+    <button type="button" class="btn" id="btnImportar">⬆ Importar</button>
+    <button type="button" class="btn" id="btnCSV">⬇ CSV</button>
+    <button type="button" class="btn" id="btnXLSX">⬇ XLSX</button>
+    <button type="button" class="btn" id="btnTema" aria-label="Alternar tema claro/escuro">◐</button>
+    <button type="button" class="btn" id="btnConfig" aria-label="Configurações">⚙</button>
+  </div>
+</header>
+<div class="kpis" id="kpis" aria-live="polite"></div>
+<div id="banners"></div>
+<div class="layout">
+<aside class="filtros" id="filtros" aria-label="Filtros">
+  <div class="fg"><div class="row2"><button type="button" class="btn" id="btnLimpar">Limpar filtros</button><button type="button" class="btn" id="btnFecharFiltros">Fechar</button></div></div>
+  <div class="fg"><label for="fTexto">Busca livre</label><input type="search" id="fTexto" placeholder='ex.: piscina edícula "aceita permuta"'><div class="hint">Entende sinônimos: financiável, permuta, mobiliado, edícula, esquina…</div></div>
+  <div class="fg"><label for="fFinalidade">Finalidade</label><select id="fFinalidade"><option value="">Venda e aluguel</option><option value="venda">Venda</option><option value="aluguel">Aluguel</option></select></div>
+  <div class="fg"><span class="lbl">Tipo</span><div class="checks" id="fTipos"></div></div>
+  <div class="fg"><span class="lbl">Cidade</span><div class="checks" id="fCidades"></div></div>
+  <div class="fg"><label for="fBairroBusca">Bairros</label><input type="search" id="fBairroBusca" placeholder="filtrar a lista de bairros"><div class="blist" id="fBairros"></div><div class="hint" id="fBairrosSel"></div></div>
+  <div class="fg"><span class="lbl">Preço (R$)</span><div class="row2"><input type="number" id="fPrecoMin" placeholder="mín." min="0" inputmode="numeric"><input type="number" id="fPrecoMax" placeholder="máx." min="0" inputmode="numeric"></div></div>
+  <div class="fg"><span class="lbl">Área (m²)</span><div class="row2"><input type="number" id="fAreaMin" placeholder="mín." min="0"><input type="number" id="fAreaMax" placeholder="máx." min="0"></div></div>
+  <div class="fg"><span class="lbl">Preço por m² / condomínio</span><div class="row2"><input type="number" id="fM2Max" placeholder="R$/m² máx." min="0"><input type="number" id="fCondMax" placeholder="cond. máx." min="0"></div></div>
+  <div class="fg"><span class="lbl">Mínimos</span><div class="row2" style="grid-template-columns:1fr 1fr 1fr">
+    <select id="fQuartos" aria-label="Quartos mínimos"><option value="">Quartos</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+    <select id="fSuites" aria-label="Suítes mínimas"><option value="">Suítes</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    <select id="fVagas" aria-label="Vagas mínimas"><option value="">Vagas</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+  <div class="fg"><span class="lbl">Terrenos</span><div class="row2"><input type="number" id="fTerrAreaMin" placeholder="área terreno mín." min="0"><input type="number" id="fFrenteMin" placeholder="frente mín. (m)" min="0" step="0.1"></div>
+    <div class="row2" style="margin-top:6px"><label class="tog"><input type="checkbox" id="fEsquina"> Esquina</label><select id="fTopo" aria-label="Topografia"><option value="">Topografia</option><option value="plano">Plano</option><option value="aclive">Aclive</option></select></div></div>
+  <div class="fg"><span class="lbl">Raio no mapa</span><div class="row2"><input type="number" id="fRaio" placeholder="raio (km)" min="0" step="0.5"><button type="button" class="btn" id="btnCentro">📍 Definir centro</button></div><div class="hint" id="centroInfo">Sem centro definido. Clique em “Definir centro” e depois no mapa, ou use sua localização.</div><button type="button" class="btn" id="btnMinhaLoc" style="margin-top:6px;width:100%">Usar minha localização</button></div>
+  <div class="fg">
+    <label class="tog"><input type="checkbox" id="fNovos"> Somente novidades desde a última visita</label>
+    <label class="tog"><input type="checkbox" id="fReducao"> Somente com redução de preço</label>
+    <label class="tog"><input type="checkbox" id="fFavoritos"> Somente favoritos</label>
+    <label class="tog"><input type="checkbox" id="fSemInfo"> Incluir imóveis sem a informação filtrada</label>
+    <div class="hint">Desmarcado (padrão): se um filtro de área, quartos etc. estiver ativo, anúncios sem esse dado não aparecem.</div>
+  </div>
+  <div class="fg"><span class="lbl">Buscas salvas</span><div class="row2"><input type="text" id="nomeBusca" placeholder="nome da busca"><button type="button" class="btn" id="btnSalvarBusca">Salvar</button></div><div id="listaBuscas" style="display:grid;gap:4px;margin-top:6px"></div></div>
+</aside>
+<main>
+  <div class="bar">
+    <div class="tabs" role="tablist" id="tabs">
+      <button type="button" class="tab" role="tab" data-v="cards" aria-selected="true">Cards</button>
+      <button type="button" class="tab" role="tab" data-v="tabela" aria-selected="false">Tabela</button>
+      <button type="button" class="tab" role="tab" data-v="mapa" aria-selected="false">Mapa</button>
+      <button type="button" class="tab" role="tab" data-v="indicadores" aria-selected="false">Indicadores</button>
+      <button type="button" class="tab" role="tab" data-v="saude" aria-selected="false">Saúde das fontes</button>
+      <button type="button" class="tab" role="tab" data-v="direta" aria-selected="false">Busca direta</button>
+      <button type="button" class="tab" role="tab" data-v="importados" aria-selected="false">Importados</button>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center"><span class="count" id="count" aria-live="polite"></span>
+      <label class="sr" for="ordem">Ordenar</label><select id="ordem" style="width:auto"><option value="preco_asc">Menor preço</option><option value="preco_desc">Maior preço</option><option value="m2_asc">Menor R$/m²</option><option value="area_desc">Maior área</option><option value="recente">Mais recentes</option><option value="reducao">Maior redução</option></select></div>
+  </div>
+  <section id="view"></section>
+</main>
+</div>
+
+<dialog id="dlgImport"><div class="dh"><h2>Importar anúncios</h2><button type="button" class="btn" data-close>✕</button></div><div class="db">
+  <p class="hint">Plano de contingência para fontes bloqueadas. Aceita: <b>JSON</b> (formato do radar ou lista), <b>CSV</b> (separador ; ou ,) e <b>XLSX</b>. Colunas reconhecidas: url, código, título, finalidade, tipo, cidade, bairro, preço, área, quartos, suítes, banheiros, vagas, condomínio, imobiliária, descrição, foto.</p>
+  <input type="file" id="arqImport" accept=".json,.csv,.xlsx,.txt">
+  <p class="hint">Importados ficam na aba <b>Importados</b>, marcados como <b>link não verificado</b>, separados dos resultados verificados. Com o token configurado, use “Enviar para verificação”: o coletor confere cada link na próxima execução e só então o anúncio entra na busca principal.</p>
+  <div id="importRes" aria-live="polite"></div>
+</div></dialog>
+
+<dialog id="dlgConfig"><div class="dh"><h2>Configurações</h2><button type="button" class="btn" data-close>✕</button></div><div class="db">
+  <div class="row2"><div><label for="cfgOwner">Usuário GitHub</label><input type="text" id="cfgOwner" autocomplete="off"></div><div><label for="cfgRepo">Repositório</label><input type="text" id="cfgRepo" autocomplete="off"></div></div>
+  <div><label for="cfgToken">Token (opcional, fica só neste aparelho)</label><input type="password" id="cfgToken" autocomplete="off" placeholder="github_pat_…"></div>
+  <p class="hint">Com token “fine-grained” restrito a este repositório (permissões: <b>Actions: Read and write</b> e <b>Contents: Read and write</b>), o botão “Atualizar agora” dispara a coleta direto daqui, e você pode enviar imobiliárias e importações ao repositório. Sem token, o botão abre a página do GitHub, onde você clica em “Run workflow”.</p>
+  <div class="row2"><button type="button" class="btn pri" id="cfgSalvar">Salvar</button><button type="button" class="btn" id="cfgLimparToken">Remover token</button></div>
+  <hr style="border:0;border-top:1px solid var(--line);width:100%">
+  <h3 style="margin:0">Imobiliárias e fontes</h3>
+  <div class="row2"><input type="text" id="novaNome" placeholder="Nome da imobiliária"><input type="text" id="novaSite" placeholder="https://site…"></div>
+  <div class="row2"><input type="text" id="novaCreci" placeholder="CRECI (opcional)"><button type="button" class="btn" id="btnAddFonte">Adicionar</button></div>
+  <div id="listaFontes" style="display:grid;gap:4px;max-height:240px;overflow:auto"></div>
+  <button type="button" class="btn pri" id="btnEnviarFontes">Enviar lista de fontes ao repositório</button>
+  <p class="hint">Alterações ficam salvas neste aparelho até serem enviadas. A próxima coleta já usa a lista enviada.</p>
+</div></dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script>
+(() => {
+'use strict';
+const root = document.getElementById('radar');
+const $ = (s) => root.querySelector(s);
+const $$ = (s) => [...root.querySelectorAll(s)];
+
+// ------------------------- referência -------------------------
+const CIDADES = ['Joinville','Araquari','São Francisco do Sul','Barra Velha','Guaramirim','Jaraguá do Sul','Garuva','Itapoá'];
+const BAIRROS = ['Adhemar Garcia','América','Anita Garibaldi','Atiradores','Aventureiro','Boa Vista','Boehmerwald','Bom Retiro','Bucarein','Centro','Comasa','Costa e Silva','Dona Francisca','Espinheiros','Fátima','Floresta','Glória','Guanabara','Iririú','Itaum','Itinga','Jardim Iririú','Jardim Paraíso','Jardim Sofia','Jarivatuba','João Costa','Morro do Meio','Nova Brasília','Paranaguamirim','Parque Guarani','Petrópolis','Pirabeiraba','Profipo','Rio Bonito','Saguaçu','Santa Catarina','Santo Antônio','São Marcos','Ulysses Guimarães','Vila Cubatão','Vila Nova','Zona Industrial Norte','Zona Industrial Tupy','Morro do Amaral'];
+const TIPOS = {casa:'Casa',apartamento:'Apartamento',terreno:'Terreno',sobrado:'Sobrado',comercial:'Comercial',galpao:'Galpão',sala:'Sala',chacara:'Chácara'};
+const SIN = {financiavel:['financiamento','financiavel','aceita financiamento','averbad','fgts'],financiamento:['financiamento','financiavel','averbad','fgts'],permuta:['permuta','aceita troca','estuda permuta'],troca:['permuta','aceita troca'],edicula:['edicula'],piscina:['piscina'],mobiliado:['mobiliad'],mobiliada:['mobiliad'],semimobiliado:['semimobiliad','semi mobiliad','semi-mobiliad'],churrasqueira:['churrasqueira','espaco gourmet'],esquina:['esquina'],elevador:['elevador'],sacada:['sacada','varanda'],varanda:['varanda','sacada']};
+
+// ------------------------- utilidades -------------------------
+const norm = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = (u) => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };
+const brl = (n) => Number.isFinite(n) ? n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}) : '—';
+const num = (n, d=0) => Number.isFinite(n) ? n.toLocaleString('pt-BR',{maximumFractionDigits:d}) : '—';
+const dt = (s) => { const d = new Date(s); return isNaN(d) ? '—' : d.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}); };
+const toNum = (v) => { if (v == null || v === '') return null; if (typeof v === 'number') return Number.isFinite(v) ? v : null; let t = String(v).replace(/[^\d.,-]/g,''); if (!t) return null; if (t.includes(',')) t = t.replace(/\./g,'').replace(',','.'); else if ((t.match(/\./g)||[]).length > 1 || /\.\d{3}$/.test(t)) t = t.replace(/\./g,''); const n = parseFloat(t); return Number.isFinite(n) ? n : null; };
+const inp = (id) => { const v = toNum($('#'+id).value); return v != null && v >= 0 ? v : null; };
+const area = (a) => a.area_construida ?? a.area_total ?? null;
+const reducao = (a) => { const h = a.historico_preco; if (!h || h.length < 2) return 0; const max = Math.max(...h.map((x) => x.preco || 0)); const last = h[h.length-1].preco; return max > 0 && last < max ? (max - last) / max : 0; };
+const hashStr = (s) => { let h = 2166136261; for (let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h,16777619);} return h >>> 0; };
+let toastT; const toast = (m, ms=4500) => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display='none', ms); };
+const LS = { get:(k,d)=>{ try { const v = localStorage.getItem('radarJlle.'+k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set:(k,v)=>{ try { localStorage.setItem('radarJlle.'+k, JSON.stringify(v)); } catch {} } };
+
+// ------------------------- IndexedDB -------------------------
+const idb = { db:null,
+  open(){ return this.db ? Promise.resolve(this.db) : new Promise((res) => { try { const r = indexedDB.open('radarJoinville',1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { this.db = r.result; res(this.db); }; r.onerror = () => res(null); } catch { res(null); } }); },
+  async get(k){ const db = await this.open(); if (!db) return null; return new Promise((res) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result ?? null); q.onerror = () => res(null); }); },
+  async set(k,v){ const db = await this.open(); if (!db) return; return new Promise((res) => { const tx = db.transaction('kv','readwrite'); tx.objectStore('kv').put(v,k); tx.oncomplete = res; tx.onerror = res; }); }
+};
+
+// ------------------------- estado -------------------------
+const S = {
+  dados:{imoveis:[]}, saude:{fontes:[]}, fontes:{fontes:[]}, quarentena:{itens:[]}, importados:[],
+  origem:'', view:'cards', limite:48, pagTabela:0,
+  fav:new Set(LS.get('fav',[])), buscas:LS.get('buscas',{}),
+  visitaAnterior: LS.get('ultimaVisita', null),
+  centro:null, definindoCentro:false, map:null, mapLayer:null, circle:null,
+  cfg: LS.get('cfg', {}), fontesLocais: LS.get('fontesLocais', null),
+};
+(function autoRepo(){ if (!S.cfg.owner && /\.github\.io$/.test(location.hostname)) { S.cfg.owner = location.hostname.split('.')[0]; S.cfg.repo = location.pathname.split('/').filter(Boolean)[0] || location.hostname; } })();
+LS.set('ultimaVisita', new Date().toISOString());
+
+// ------------------------- carga de dados -------------------------
+async function fetchJSON(url){ const r = await fetch(url + (url.includes('?')?'&':'?') + 't=' + Date.now(), {cache:'no-store'}); if (!r.ok) throw new Error('HTTP '+r.status); return r.json(); }
+async function carregar(viaApi=false){
+  let ok = false;
+  try {
+    const [d, s] = await Promise.all([viaApi ? apiRaw('data/imoveis.json') : fetchJSON('data/imoveis.json'), (viaApi ? apiRaw('data/saude.json') : fetchJSON('data/saude.json')).catch(() => ({fontes:[]}))]);
+    if (!d || !Array.isArray(d.imoveis)) throw new Error('formato inválido');
+    S.dados = d; S.saude = s; S.origem = 'servidor'; ok = true;
+    await idb.set('dados', d); await idb.set('saude', s);
+  } catch (e) {
+    const d = await idb.get('dados'); const s = await idb.get('saude');
+    if (d) { S.dados = d; S.saude = s || {fontes:[]}; S.origem = 'cache'; }
+    else S.origem = 'vazio';
+  }
+  try { S.fontes = await fetchJSON('fontes.json'); await idb.set('fontes', S.fontes); } catch { S.fontes = (await idb.get('fontes')) || {fontes:[]}; }
+  try { S.quarentena = await fetchJSON('data/quarentena.json'); } catch { S.quarentena = {itens:[]}; }
+  S.importados = (await idb.get('importados')) || [];
+  montarFiltros(); aplicarDaURL(); render(); banners();
+  return ok;
+}
+function banners(){
+  const b = [];
+  if (S.origem === 'cache') b.push(`Sem conexão com o servidor de dados. Mostrando a última cópia salva neste aparelho (coleta de ${dt(S.dados.gerado_em)}).`);
+  if (S.origem === 'vazio' || (!S.dados.imoveis.length && S.origem === 'servidor')) b.push('Ainda não há anúncios coletados. Rode a coleta (botão “Atualizar agora”) ou importe um arquivo. Esta ferramenta não mostra dados de exemplo.');
+  if (location.protocol === 'file:') b.push('Aberto como arquivo local: a leitura automática dos dados exige publicar no GitHub Pages (veja o guia). Você ainda pode importar arquivos.');
+  $('#banners').innerHTML = b.map((x) => `<div class="banner">${esc(x)}</div>`).join('');
+}
+
+// ------------------------- filtros -------------------------
+function todos(){ return S.dados.imoveis.filter((a) => a.status !== 'removido'); }
+function montarFiltros(){
+  const itens = todos();
+  const tipos = new Set(Object.keys(TIPOS)); itens.forEach((a) => a.tipo && tipos.add(a.tipo));
+  $('#fTipos').innerHTML = [...tipos].map((t) => `<label><input type="checkbox" value="${esc(t)}"> ${esc(TIPOS[t] || t)}</label>`).join('');
+  const cids = new Set(CIDADES); itens.forEach((a) => a.cidade && cids.add(a.cidade));
+  $('#fCidades').innerHTML = [...cids].map((c) => `<label><input type="checkbox" value="${esc(c)}"> ${esc(c)}</label>`).join('');
+  const cont = {}; itens.forEach((a) => { if (a.bairro) cont[a.bairro] = (cont[a.bairro]||0)+1; });
+  const bs = new Set(BAIRROS); Object.keys(cont).forEach((b) => bs.add(b));
+  $('#fBairros').innerHTML = [...bs].sort((a,b) => a.localeCompare(b,'pt-BR')).map((b) => `<label data-n="${esc(norm(b))}"><input type="checkbox" value="${esc(b)}"> ${esc(b)} <span class="hint">(${cont[b]||0})</span></label>`).join('');
+  renderBuscas();
+}
+function lerFiltros(){
+  const chk = (id) => $$('#'+id+' input:checked').map((i) => i.value);
+  return { texto:$('#fTexto').value.trim(), fin:$('#fFinalidade').value, tipos:chk('fTipos'), cidades:chk('fCidades'), bairros:chk('fBairros'),
+    pMin:inp('fPrecoMin'), pMax:inp('fPrecoMax'), aMin:inp('fAreaMin'), aMax:inp('fAreaMax'), m2Max:inp('fM2Max'), condMax:inp('fCondMax'),
+    q:toNum($('#fQuartos').value), su:toNum($('#fSuites').value), va:toNum($('#fVagas').value),
+    tAreaMin:inp('fTerrAreaMin'), frenteMin:inp('fFrenteMin'), esquina:$('#fEsquina').checked, topo:$('#fTopo').value,
+    raio:inp('fRaio'), novos:$('#fNovos').checked, reducao:$('#fReducao').checked, fav:$('#fFavoritos').checked, semInfo:$('#fSemInfo').checked, ordem:$('#ordem').value };
+}
+function setFiltros(f){
+  const setChk = (id, vals) => $$('#'+id+' input').forEach((i) => i.checked = (vals||[]).includes(i.value));
+  $('#fTexto').value = f.texto||''; $('#fFinalidade').value = f.fin||''; setChk('fTipos',f.tipos); setChk('fCidades',f.cidades); setChk('fBairros',f.bairros);
+  const sv = (id,v) => $('#'+id).value = v ?? '';
+  sv('fPrecoMin',f.pMin); sv('fPrecoMax',f.pMax); sv('fAreaMin',f.aMin); sv('fAreaMax',f.aMax); sv('fM2Max',f.m2Max); sv('fCondMax',f.condMax);
+  sv('fQuartos',f.q); sv('fSuites',f.su); sv('fVagas',f.va); sv('fTerrAreaMin',f.tAreaMin); sv('fFrenteMin',f.frenteMin); sv('fTopo',f.topo); sv('fRaio',f.raio);
+  $('#fEsquina').checked = !!f.esquina; $('#fNovos').checked = !!f.novos; $('#fReducao').checked = !!f.reducao; $('#fFavoritos').checked = !!f.fav; $('#fSemInfo').checked = !!f.semInfo;
+  if (f.ordem) $('#ordem').value = f.ordem;
+}
+function parseTermos(t){
+  const out = []; const re = /"([^"]+)"|(\S+)/g; let m;
+  while ((m = re.exec(t))) { const term = norm(m[1] || m[2]); if (!term) continue; out.push(SIN[term] || SIN[term.replace(/s$/,'')] || [term]); }
+  return out;
+}
+function haversine(a,b,c,d){ const R=6371, r=Math.PI/180; const x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
+function passa(a, f, termos){
+  const sem = f.semInfo;
+  const faixa = (v, min, max) => { if (min == null && max == null) return true; if (v == null) return sem; return (min == null || v >= min) && (max == null || v <= max); };
+  const minimo = (v, m) => m == null ? true : (v == null ? sem : v >= m);
+  if (f.fin && a.finalidade !== f.fin) return false;
+  if (f.tipos.length && !f.tipos.includes(a.tipo)) return false;
+  if (f.cidades.length && !f.cidades.includes(a.cidade)) return false;
+  if (f.bairros.length && !f.bairros.includes(a.bairro)) return false;
+  if (!faixa(a.preco, f.pMin, f.pMax)) return false;
+  if (!faixa(area(a), f.aMin, f.aMax)) return false;
+  if (f.m2Max != null) { const m2 = a.preco_m2 ?? (a.preco && area(a) ? a.preco/area(a) : null); if (m2 == null ? !sem : m2 > f.m2Max) return false; }
+  if (f.condMax != null && a.condominio != null && a.condominio > f.condMax) return false;
+  if (!minimo(a.quartos, f.q) || !minimo(a.suites, f.su) || !minimo(a.vagas, f.va)) return false;
+  if (f.tAreaMin != null || f.frenteMin != null || f.esquina || f.topo) {
+    if (a.tipo !== 'terreno' && !sem && (f.frenteMin != null || f.topo)) return false;
+    if (!minimo(a.area_total ?? (a.tipo==='terreno' ? a.area_construida : null), f.tAreaMin)) return false;
+    if (!minimo(a.dimensoes_terreno?.frente ?? null, f.frenteMin)) return false;
+    const txt = norm((a.caracteristicas||[]).join(' ') + ' ' + (a.descricao||'') + ' ' + (a.titulo||''));
+    if (f.esquina && !txt.includes('esquina')) return false;
+    if (f.topo === 'plano' && !/\bplano\b/.test(txt)) return false;
+    if (f.topo === 'aclive' && !txt.includes('aclive')) return false;
+  }
+  if (f.novos && !(S.visitaAnterior && a.primeira_deteccao > S.visitaAnterior)) return false;
+  if (f.reducao && !(reducao(a) > 0)) return false;
+  if (f.fav && !S.fav.has(a.grupo_id || a.id_unico)) return false;
+  if (f.raio != null && S.centro) { if (a.latitude == null || a.longitude == null) return false; if (haversine(S.centro[0],S.centro[1],a.latitude,a.longitude) > f.raio) return false; }
+  if (termos.length) {
+    const hay = norm([a.titulo,a.descricao,(a.caracteristicas||[]).join(' '),a.bairro,a.cidade,a.imobiliaria,a.codigo_anuncio,TIPOS[a.tipo]||a.tipo].join(' '));
+    if (!termos.every((alts) => alts.some((t) => hay.includes(t)))) return false;
+  }
+  return true;
+}
+function filtrar(){
+  const f = lerFiltros(); const termos = parseTermos(f.texto);
+  const itens = todos().filter((a) => passa(a, f, termos));
+  const grupos = new Map();
+  for (const a of itens) { const g = a.grupo_id || a.id_unico; if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(a); }
+  const lista = [...grupos.entries()].map(([id, m]) => { m.sort((x,y) => (x.preco||9e15)-(y.preco||9e15)); return { id, membros:m, rep:m[0] }; });
+  const k = { preco_asc:(g)=>g.rep.preco??9e15, preco_desc:(g)=>-(g.rep.preco??0), m2_asc:(g)=>g.rep.preco_m2??9e15, area_desc:(g)=>-(area(g.rep)??0), recente:(g)=>-Date.parse(g.rep.primeira_deteccao||0), reducao:(g)=>-Math.max(...g.membros.map(reducao)) }[f.ordem] || ((g)=>g.rep.preco);
+  lista.sort((x,y) => k(x)-k(y));
+  return { f, itens, grupos:lista };
+}
+
+// ------------------------- renderização -------------------------
+let R = null;
+function render(){
+  R = filtrar();
+  const fontesConsult = (S.saude.fontes||[]).filter((s) => !['Link direto','Não configurado'].includes(s.status));
+  $('#sub').textContent = S.dados.gerado_em ? `Última coleta: ${dt(S.dados.gerado_em)} • dados: ${({servidor:'servidor',cache:'cópia local',vazio:'—'})[S.origem]}` : 'Nenhuma coleta registrada ainda';
+  const ativos = todos();
+  $('#kpis').innerHTML = [
+    `<span class="kpi">Anúncios encontrados: <b>${num(ativos.length)}</b></span>`,
+    `<span class="kpi">Imóveis únicos (sem repetição): <b>${num(new Set(ativos.map((a)=>a.grupo_id||a.id_unico)).size)}</b></span>`,
+    `<span class="kpi">Fontes consultadas: <b>${num(fontesConsult.length)}</b> • OK: <b>${num(fontesConsult.filter((s)=>s.status==='OK').length)}</b></span>`,
+    `<span class="kpi">Em quarentena: <b>${num((S.quarentena.itens||[]).length)}</b></span>`,
+    S.importados.length ? `<span class="kpi">Importados não verificados: <b>${num(S.importados.length)}</b></span>` : ''
+  ].join('');
+  $('#count').textContent = `${num(R.grupos.length)} imóveis • ${num(R.itens.length)} anúncios`;
+  $('#fBairrosSel').textContent = R.f.bairros.length ? `${R.f.bairros.length} selecionado(s)` : '';
+  const v = S.view;
+  $$('#tabs .tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.v === v)));
+  ({cards:renderCards, tabela:renderTabela, mapa:renderMapa, indicadores:renderIndicadores, saude:renderSaude, direta:renderDireta, importados:renderImportados})[v]();
+  salvarNaURL();
+}
+function badges(g){
+  const a = g.rep; const r = Math.max(...g.membros.map(reducao));
+  return `<span class="b ${a.finalidade==='aluguel'?'a':'v'}">${a.finalidade==='aluguel'?'Aluguel':'Venda'}</span><span class="b">${esc(TIPOS[a.tipo]||a.tipo||'')}</span>`
+    + (S.visitaAnterior && g.membros.some((m) => m.primeira_deteccao > S.visitaAnterior) ? '<span class="b n">Novo</span>' : '')
+    + (r > 0 ? `<span class="b r">↓ ${num(r*100,1)}%</span>` : '')
+    + (g.membros.length > 1 ? `<span class="b g">${g.membros.length} anúncios</span>` : '');
+}
+function fontesHtml(g){
+  return g.membros.map((m) => { const u = safeUrl(m.url_anuncio);
+    return `<div class="src"><span>${esc(m.imobiliaria||m.fonte)} • <b>${brl(m.preco)}</b></span>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Link verificado em ${esc(dt(m.ultima_verificacao))}">Abrir anúncio <span class="${m.link_verificado?'ver':'nver'}">${m.link_verificado?'✓':'?'}</span></a>` : ''}</div>`; }).join('');
+}
+function attrsHtml(a){
+  const p = [];
+  if (area(a)) p.push(`${num(area(a),1)} m²${a.area_total && a.area_construida ? ` <span class="hint">(terreno ${num(a.area_total,0)} m²)</span>` : ''}`);
+  if (a.quartos != null) p.push(`${a.quartos} qto${a.quartos==1?'':'s'}`); if (a.suites) p.push(`${a.suites} suíte${a.suites==1?'':'s'}`);
+  if (a.banheiros != null) p.push(`${a.banheiros} banh.`); if (a.vagas != null) p.push(`${a.vagas} vaga${a.vagas==1?'':'s'}`);
+  if (a.dimensoes_terreno?.frente) p.push(`frente ${num(a.dimensoes_terreno.frente,1)} × ${num(a.dimensoes_terreno.fundo,1)} m`);
+  if (a.condominio) p.push(`Cond. ${brl(a.condominio)}`); if (a.iptu) p.push(`IPTU ${brl(a.iptu)}`);
+  return p.map((x) => `<span>${x}</span>`).join('');
+}
+function card(g){
+  const a = g.rep; const foto = safeUrl(a.fotos?.[0] || ''); const favOn = S.fav.has(g.id);
+  const hist = (a.historico_preco||[]).length > 1 ? `<div class="hint">Histórico: ${a.historico_preco.map((h) => `${dt(h.data).split(' ')[0]} ${brl(h.preco)}`).join(' → ')}</div>` : '';
+  return `<article class="card"><div class="ph">${foto ? `<img loading="lazy" referrerpolicy="no-referrer" alt="Foto do imóvel" src="${esc(foto)}" onerror="this.remove()">` : ''}<div class="bdg">${badges(g)}</div>
+  <button type="button" class="fav" data-fav="${esc(g.id)}" aria-pressed="${favOn}" aria-label="Favoritar">★</button></div>
+  <div class="cb"><div class="price">${brl(a.preco)}${a.finalidade==='aluguel'?'<span class="m2">/mês</span>':''}${a.preco_m2 ? `<span class="m2">${brl(a.preco_m2)}/m²</span>` : ''}</div>
+  <div class="loc">${esc(a.bairro||'Bairro não informado')} • ${esc(a.cidade||'')}${a.codigo_anuncio ? ` • cód. ${esc(a.codigo_anuncio)}` : ''}</div>
+  <div class="attrs">${attrsHtml(a)}</div>
+  <details><summary>Detalhes</summary><div class="desc">${esc(a.titulo||'')}\n${esc((a.descricao||'').slice(0,700))}</div>${(a.caracteristicas||[]).length ? `<div class="hint">Características: ${esc(a.caracteristicas.join(', '))}</div>` : ''}${hist}<div class="hint">Detectado pelo radar em ${dt(a.primeira_deteccao)}</div></details>
+  <div class="srcs">${fontesHtml(g)}</div></div></article>`;
+}
+function renderCards(){
+  if (!R.grupos.length) { $('#view').innerHTML = `<div class="empty">${todos().length ? 'Nenhum imóvel atende a todos os filtros.' : 'Sem anúncios coletados ainda.'}</div>`; return; }
+  const parte = R.grupos.slice(0, S.limite);
+  $('#view').innerHTML = `<div class="grid">${parte.map(card).join('')}</div>` + (R.grupos.length > S.limite ? `<div class="more"><button type="button" class="btn pri" id="maisCards">Carregar mais (${num(R.grupos.length - S.limite)} restantes)</button></div>` : '');
+}
+function renderTabela(){
+  const por = 100; const tot = Math.max(1, Math.ceil(R.grupos.length / por)); S.pagTabela = Math.min(S.pagTabela, tot-1);
+  const linhas = R.grupos.slice(S.pagTabela*por, S.pagTabela*por+por).map((g) => { const a = g.rep;
+    return `<tr><td><button type="button" class="btn" style="min-height:30px;padding:2px 8px" data-fav="${esc(g.id)}" aria-pressed="${S.fav.has(g.id)}" aria-label="Favoritar">${S.fav.has(g.id)?'★':'☆'}</button></td><td>${esc(TIPOS[a.tipo]||a.tipo)}</td><td>${a.finalidade==='aluguel'?'Aluguel':'Venda'}</td><td>${esc(a.bairro||'—')}</td><td>${esc(a.cidade||'')}</td><td class="num">${brl(a.preco)}</td><td class="num">${a.preco_m2?brl(a.preco_m2):'—'}</td><td class="num">${num(area(a),1)}</td><td class="num">${a.quartos??'—'}</td><td class="num">${a.suites??'—'}</td><td class="num">${a.vagas??'—'}</td><td>${g.membros.map((m)=>{const u=safeUrl(m.url_anuncio);return u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(m.imobiliaria||m.fonte)}</a> ${m.link_verificado?'<span class="ver">✓</span>':''}`:esc(m.imobiliaria)}).join('<br>')}</td><td>${dt(a.primeira_deteccao).split(' ')[0]}</td></tr>`; }).join('');
+  $('#view').innerHTML = R.grupos.length ? `<div class="tw"><table><thead><tr><th>★</th><th>Tipo</th><th>Fin.</th><th>Bairro</th><th>Cidade</th><th>Preço</th><th>R$/m²</th><th>Área</th><th>Qts</th><th>Suítes</th><th>Vagas</th><th>Anúncios</th><th>Detectado</th></tr></thead><tbody>${linhas}</tbody></table></div>
+  <div class="more" style="gap:8px;align-items:center"><button type="button" class="btn" id="pgAnt" ${S.pagTabela?'':'disabled'}>← Anterior</button><span class="count">Página ${S.pagTabela+1} de ${tot}</span><button type="button" class="btn" id="pgProx" ${S.pagTabela<tot-1?'':'disabled'}>Próxima →</button></div>` : '<div class="empty">Nenhum imóvel atende a todos os filtros.</div>';
+}
+
+// ------------------------- mapa (Leaflet opcional) -------------------------
+function carregarLeaflet(){
+  if (window.L) return Promise.resolve(true);
+  return new Promise((res) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+    const s = document.createElement('script'); s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; s.onload = () => res(true); s.onerror = () => res(false); document.head.appendChild(s);
+    setTimeout(() => res(!!window.L), 12000);
+  });
+}
+function coord(a){ if (a.latitude == null || a.longitude == null) return null; if (!a.localizacao_aproximada) return [a.latitude, a.longitude]; const h = hashStr(a.id_unico||''); return [a.latitude + ((h % 1000)/1000 - .5)*0.008, a.longitude + (((h>>10) % 1000)/1000 - .5)*0.008]; }
+async function renderMapa(){
+  const semCoord = R.grupos.filter((g) => !coord(g.rep)).length;
+  $('#view').innerHTML = `<div id="mapa" role="region" aria-label="Mapa de imóveis"></div><p class="hint">${semCoord ? `${num(semCoord)} imóveis sem localização não aparecem no mapa. ` : ''}Marcadores com borda tracejada usam o centro do bairro (localização aproximada).</p>`;
+  const ok = await carregarLeaflet();
+  if (!ok || S.view !== 'mapa') { if (!ok) $('#mapa').innerHTML = '<div class="empty">Não foi possível carregar o mapa (requer internet para a biblioteca Leaflet/OpenStreetMap). As demais visualizações funcionam normalmente.</div>'; return; }
+  if (S.map) { S.map.remove(); S.map = null; }
+  const L = window.L;
+  S.map = L.map('mapa').setView(S.centro || [-26.3045, -48.8487], 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(S.map);
+  S.mapLayer = L.layerGroup().addTo(S.map);
+  const pts = R.grupos.map((g) => ({g, c:coord(g.rep)})).filter((p) => p.c);
+  const desenhar = () => {
+    S.mapLayer.clearLayers(); const z = S.map.getZoom(); const cel = new Map();
+    for (const p of pts) { const px = S.map.project(p.c, z); const k = Math.floor(px.x/60)+':'+Math.floor(px.y/60); if (!cel.has(k)) cel.set(k, []); cel.get(k).push(p); }
+    for (const grupo of cel.values()) {
+      if (grupo.length === 1 || z >= 17) { for (const p of grupo) { const a = p.g.rep; const u = safeUrl(a.url_anuncio);
+        L.circleMarker(p.c, {radius:8, color:a.localizacao_aproximada?'#e3a008':'#0f5e86', dashArray:a.localizacao_aproximada?'3':null, weight:3, fillOpacity:.75}).bindPopup(`<b>${brl(a.preco)}</b> — ${esc(TIPOS[a.tipo]||a.tipo)}<br>${esc(a.bairro||'')} • ${num(area(a),0)} m²<br>${esc(a.imobiliaria||'')}${p.g.membros.length>1?` (+${p.g.membros.length-1})`:''}<br>${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Abrir anúncio</a>`:''}${a.localizacao_aproximada?'<br><i>Localização aproximada (bairro)</i>':''}`).addTo(S.mapLayer); } }
+      else { const lat = grupo.reduce((s,p)=>s+p.c[0],0)/grupo.length, lng = grupo.reduce((s,p)=>s+p.c[1],0)/grupo.length; const sz = Math.min(56, 28 + Math.log2(grupo.length)*5);
+        L.marker([lat,lng], {icon:L.divIcon({html:`<div class="clu" style="width:${sz}px;height:${sz}px">${grupo.length}</div>`, className:'', iconSize:[sz,sz]})}).on('click', () => S.map.setView([lat,lng], Math.min(z+2, 18))).addTo(S.mapLayer); }
+    }
+    if (S.centro && R.f.raio) { S.circle = L.circle(S.centro, {radius:R.f.raio*1000, color:'#c02d2d', fill:false}).addTo(S.mapLayer); }
+  };
+  S.map.on('zoomend', desenhar); desenhar();
+  S.map.on('click', (e) => { if (!S.definindoCentro) return; S.definindoCentro = false; definirCentro([e.latlng.lat, e.latlng.lng]); });
+  if (pts.length && !S.centro) S.map.fitBounds(pts.map((p) => p.c), {padding:[30,30], maxZoom:15});
+}
+function definirCentro(c){ S.centro = c; $('#centroInfo').textContent = `Centro: ${c[0].toFixed(4)}, ${c[1].toFixed(4)}`; if (!inp('fRaio')) $('#fRaio').value = 3; render(); }
+
+// ------------------------- indicadores -------------------------
+function barras(lista, fmt){ const max = Math.max(1, ...lista.map((x) => x[1])); return `<div class="bars">${lista.map(([k,v,n]) => `<div class="barrow"><span title="${esc(k)}">${esc(k)}</span><span class="t"><i style="width:${(v/max*100).toFixed(1)}%"></i></span><span class="num">${fmt(v)}${n!=null?` <span class="hint">(${n})</span>`:''}</span></div>`).join('')}</div>`; }
+function renderIndicadores(){
+  const reps = R.grupos.map((g) => g.rep);
+  if (!reps.length) { $('#view').innerHTML = '<div class="empty">Sem dados para os filtros atuais.</div>'; return; }
+  const fin = R.f.fin || 'venda'; const base = reps.filter((a) => a.finalidade === fin && a.preco_m2);
+  const porB = {}; base.forEach((a) => { if (!a.bairro) return; (porB[a.bairro] ||= []).push(a.preco_m2); });
+  const med = (arr) => { const s = [...arr].sort((a,b)=>a-b); const m = Math.floor(s.length/2); return s.length % 2 ? s[m] : (s[m-1]+s[m])/2; };
+  const m2 = Object.entries(porB).filter(([,v]) => v.length >= 3).map(([b,v]) => [b, med(v), v.length]).sort((a,b) => b[1]-a[1]).slice(0,20);
+  const porT = {}; reps.forEach((a) => porT[TIPOS[a.tipo]||a.tipo] = (porT[TIPOS[a.tipo]||a.tipo]||0)+1);
+  const dias = reps.filter((a) => a.primeira_deteccao).map((a) => (Date.now() - Date.parse(a.primeira_deteccao))/864e5);
+  const reds = R.grupos.map((g) => ({g, r:Math.max(...g.membros.map(reducao))})).filter((x) => x.r > 0).sort((a,b) => b.r-a.r);
+  $('#view').innerHTML = `<div class="cols">
+   <div class="panel"><h3>Mediana de R$/m² por bairro (${fin}, mín. 3 imóveis)</h3>${m2.length ? barras(m2, brl) : '<p class="hint">Amostra insuficiente.</p>'}</div>
+   <div class="panel"><h3>Estoque por tipo (imóveis únicos)</h3>${barras(Object.entries(porT).sort((a,b)=>b[1]-a[1]), (v)=>num(v))}</div>
+   <div class="panel"><h3>Tempo de anúncio</h3><p>Tempo médio desde a primeira detecção pelo radar: <b>${num(dias.reduce((s,x)=>s+x,0)/Math.max(1,dias.length),0)} dias</b> (mediana ${num(dias.length?med(dias):NaN,0)} dias).</p><p class="hint">Medido a partir da primeira coleta que encontrou o anúncio, não da data original de publicação (quase nunca informada pelos sites).</p></div>
+   <div class="panel"><h3>Variação de preço</h3><p><b>${num(reds.length)}</b> imóveis com redução de preço${reds.length ? `; redução média de <b>${num(reds.reduce((s,x)=>s+x.r,0)/reds.length*100,1)}%</b>` : ''}.</p>
+   ${reds.slice(0,10).map((x) => `<div class="src"><span>${esc(TIPOS[x.g.rep.tipo]||'')} • ${esc(x.g.rep.bairro||'')} • ${brl(x.g.rep.preco)}</span><span class="b r">↓ ${num(x.r*100,1)}%</span></div>`).join('')}</div></div>`;
+}
+
+// ------------------------- saúde das fontes -------------------------
+function listaFontes(){ return (S.fontesLocais || S.fontes.fontes || []); }
+function emailModelo(f){
+  const corpo = `Olá, equipe ${f.nome},\n\nUso uma ferramenta pessoal que reúne anúncios de imóveis de Joinville e direciona os interessados diretamente para o site de vocês (cada anúncio abre a página original do imóvel).\n\nVocês poderiam disponibilizar o endereço do feed XML de anúncios (padrão de integração com portais, como VRSync) ou outra exportação pública dos imóveis? Assim consigo manter os anúncios de vocês sempre atualizados, sem sobrecarregar o site.\n\nObrigado!`;
+  return 'mailto:?subject=' + encodeURIComponent('Feed de anúncios — ' + f.nome) + '&body=' + encodeURIComponent(corpo);
+}
+function renderSaude(){
+  const sm = new Map((S.saude.fontes||[]).map((s) => [s.id, s]));
+  const linhas = listaFontes().map((f) => { const s = sm.get(f.id) || {status: f.tipo_fonte==='portal'?'Link direto':(f.site?'Ainda não coletada':'Não configurado')};
+    const busca = f.busca ? Object.entries(f.busca).map(([k,u]) => `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${esc(k)}</a>`).join(' · ') : '';
+    const perfis = f.perfis_portais ? Object.entries(f.perfis_portais).map(([k,u]) => `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${esc(k)}</a>`).join(' · ') : '';
+    const cls = String(s.status).split(' ')[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    return `<tr><td><b>${esc(f.nome)}</b><div class="hint">${esc(f.tipo_fonte==='portal'?'Portal':'Imobiliária')}${f.creci?` • CRECI ${esc(f.creci)}`:''}${s.plataforma?` • plataforma: ${esc(s.plataforma)}`:''}</div></td>
+    <td>${esc(s.metodo||'—')}</td><td><span class="st ${esc(cls)}">${esc(s.status)}</span></td><td class="num">${s.anuncios!=null?num(s.anuncios):'—'}</td><td class="num">${s.quarentena!=null?num(s.quarentena):'—'}</td><td>${s.fim?dt(s.fim):'—'}</td>
+    <td>${esc(s.motivo || (s.erros||[])[0] || '')}<div class="hint">${esc(s.acao_sugerida && s.acao_sugerida!=='—' ? s.acao_sugerida : '')}</div></td>
+    <td>${f.site?`<a href="${esc(safeUrl(f.site))}" target="_blank" rel="noopener noreferrer">site</a>`:''}${busca?'<br>'+busca:''}${perfis?'<div class="hint">nos portais: '+perfis+'</div>':''}${f.tipo_fonte!=='portal'?`<br><a href="${emailModelo(f)}">pedir feed (e-mail)</a>`:''}</td></tr>`; }).join('');
+  const q = (S.quarentena.itens||[]);
+  const motivos = {}; q.forEach((x) => (x.motivos||[]).forEach((m) => motivos[m.replace(/:.*/,'')] = (motivos[m.replace(/:.*/,'')]||0)+1));
+  $('#view').innerHTML = `<div class="panel"><h3>Fontes</h3><p class="hint">“Fonte consultada” = o radar tentou ler a fonte. “Anúncios” = anúncios reais aprovados na validação, com link verificado. Portais em “Link direto” não são lidos automaticamente (termos de uso); use a aba Busca direta.</p>
+  <div class="tw"><table><thead><tr><th>Fonte</th><th>Método</th><th>Status</th><th>Anúncios</th><th>Quarentena</th><th>Última coleta</th><th>Motivo / ação sugerida</th><th>Links</th></tr></thead><tbody>${linhas}</tbody></table></div>
+  <p><a href="data/log.txt" download>⬇ Baixar log da última execução</a> · <a href="data/quarentena.json" download>⬇ Baixar quarentena</a></p></div>
+  <div class="panel"><h3>Quarentena (${num(q.length)})</h3><p class="hint">Registros coletados que não passaram na validação. Eles não aparecem na busca.</p>${barras(Object.entries(motivos).sort((a,b)=>b[1]-a[1]).slice(0,12), (v)=>num(v))}
+  <details><summary>Ver exemplos</summary>${q.slice(0,80).map((x) => `<div class="src"><span>${esc(x.imobiliaria||x.fonte)} — ${esc((x.motivos||[]).join('; '))}</span>${safeUrl(x.url_anuncio)?`<a href="${esc(safeUrl(x.url_anuncio))}" target="_blank" rel="noopener noreferrer">abrir</a>`:''}</div>`).join('')}</details></div>`;
+}
+
+// ------------------------- busca direta -------------------------
+function renderDireta(){
+  const fin = R.f.fin;
+  const portais = listaFontes().filter((f) => f.tipo_fonte === 'portal');
+  const imobs = listaFontes().filter((f) => f.tipo_fonte !== 'portal' && f.site);
+  $('#view').innerHTML = `<div class="panel"><h3>Portais — links de busca direta</h3><p class="hint">Abre a busca do próprio portal em nova aba, já com cidade e finalidade (${fin ? (fin==='venda'?'venda':'aluguel') : 'venda e aluguel'}). Os demais filtros precisam ser ajustados no portal. “✓” = endereço conferido; “?” = padrão de endereço ainda não conferido.</p>
+  ${portais.map((p) => { const ks = fin ? [fin] : Object.keys(p.busca||{}); return `<div class="src"><b>${esc(p.nome)}</b><span>${ks.filter((k)=>p.busca?.[k]).map((k) => `<a class="btn" style="display:inline-flex;align-items:center;margin:2px" href="${esc(safeUrl(p.busca[k]))}" target="_blank" rel="noopener noreferrer">${esc(k)} ${p.busca_verificada?.[k]?'✓':'?'}</a>`).join('') || '<span class="hint">sem link para esta finalidade</span>'}</span></div>`; }).join('')}</div>
+  <div class="panel"><h3>Imobiliárias</h3>${imobs.map((f) => `<div class="src"><span><b>${esc(f.nome)}</b></span><span><a href="${esc(safeUrl(f.site))}" target="_blank" rel="noopener noreferrer">site</a>${(f.urls_listagem||[]).map((u,i) => ` · <a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">listagem ${i+1}</a>`).join('')}</span></div>`).join('')}</div>`;
+}
+
+// ------------------------- importação -------------------------
+const MAPA_COLUNAS = { url_anuncio:['url','link','url_anuncio','endereco do anuncio','anuncio'], codigo_anuncio:['codigo','cod','referencia','ref','codigo_anuncio','id'], titulo:['titulo','title','nome'], finalidade:['finalidade','negocio','transacao'], tipo:['tipo','tipo do imovel','categoria'], cidade:['cidade','municipio'], bairro:['bairro'], endereco:['endereco','rua','logradouro'], preco:['preco','valor','price','valor de venda','valor do aluguel'], area_construida:['area','area privativa','area construida','area util','m2','metragem'], area_total:['area total','area do terreno','terreno'], quartos:['quartos','dormitorios','dorms'], suites:['suites'], banheiros:['banheiros'], vagas:['vagas','garagem'], condominio:['condominio'], iptu:['iptu'], imobiliaria:['imobiliaria','anunciante','corretor'], descricao:['descricao','description','observacoes'], foto:['foto','imagem','image'], latitude:['latitude','lat'], longitude:['longitude','lng','lon'] };
+function mapearRegistro(obj){
+  const r = {}; const keys = Object.keys(obj);
+  for (const [campo, alts] of Object.entries(MAPA_COLUNAS)) { const k = keys.find((x) => alts.includes(norm(x).replace(/_/g,' ')) || alts.includes(norm(x))); if (k != null && obj[k] !== '' && obj[k] != null) r[campo] = obj[k]; }
+  for (const c of ['preco','area_construida','area_total','quartos','suites','banheiros','vagas','condominio','iptu','latitude','longitude']) if (r[c] != null) r[c] = toNum(r[c]);
+  if (r.foto) { r.fotos = [String(r.foto)]; delete r.foto; }
+  const f = norm(r.finalidade || ''); r.finalidade = /alug|loca/.test(f) ? 'aluguel' : (/vend|compr/.test(f) ? 'venda' : (/alug|loca/.test(norm(r.url_anuncio)) ? 'aluguel' : 'venda'));
+  const t = norm(r.tipo || r.titulo || ''); r.tipo = Object.keys(TIPOS).find((k) => t.includes(k)) || (/apto|cobertura/.test(t)?'apartamento':(/lote/.test(t)?'terreno':(/geminad/.test(t)?'sobrado':'casa')));
+  const b = BAIRROS.find((x) => norm(x) === norm(r.bairro)); if (b) r.bairro = b;
+  const c = CIDADES.find((x) => norm(x) === norm(r.cidade)); r.cidade = c || r.cidade || 'Joinville';
+  if (r.preco && (r.area_construida || r.area_total)) r.preco_m2 = Math.round(r.preco / (r.area_construida || r.area_total));
+  r.fonte = 'importacao'; r.imobiliaria = r.imobiliaria || 'Importação manual'; r.link_verificado = false;
+  r.id_unico = 'imp:' + hashStr((r.url_anuncio||'') + (r.codigo_anuncio||'') + (r.preco||'')); r.primeira_deteccao = new Date().toISOString(); r.status = 'ativo';
+  return r;
+}
+function parseCSV(txt){
+  const linha1 = txt.split(/\r?\n/)[0]; const sep = (linha1.match(/;/g)||[]).length >= (linha1.match(/,/g)||[]).length ? ';' : ',';
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < txt.length; i++) { const ch = txt[i];
+    if (q) { if (ch === '"') { if (txt[i+1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true; else if (ch === sep) { row.push(cur); cur = ''; } else if (ch === '\n' || ch === '\r') { if (ch === '\r' && txt[i+1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; } else cur += ch; }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter((r) => r.some((c) => c.trim()));
+}
+async function lerXLSX(buf){
+  const dv = new DataView(buf); let eocd = -1;
+  for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('XLSX inválido');
+  const n = dv.getUint16(eocd + 10, true); let p = dv.getUint32(eocd + 16, true); const files = {};
+  for (let i = 0; i < n; i++) { const method = dv.getUint16(p+10,true), csize = dv.getUint32(p+20,true), nl = dv.getUint16(p+28,true), el = dv.getUint16(p+30,true), cl = dv.getUint16(p+32,true), off = dv.getUint32(p+42,true);
+    const name = new TextDecoder().decode(new Uint8Array(buf, p+46, nl)); files[name] = {method, csize, off}; p += 46+nl+el+cl; }
+  const ler = async (name) => { const f = files[name]; if (!f) return null; const lnl = dv.getUint16(f.off+26,true), lel = dv.getUint16(f.off+28,true); const data = new Uint8Array(buf, f.off+30+lnl+lel, f.csize);
+    if (f.method === 0) return new TextDecoder().decode(data);
+    if (typeof DecompressionStream === 'undefined') throw new Error('Navegador sem suporte a XLSX; salve como CSV');
+    const s = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return await new Response(s).text(); };
+  const dom = (x) => new DOMParser().parseFromString(x, 'application/xml');
+  const ssx = await ler('xl/sharedStrings.xml'); const ss = ssx ? [...dom(ssx).getElementsByTagName('si')].map((si) => [...si.getElementsByTagName('t')].map((t) => t.textContent).join('')) : [];
+  const sheet = Object.keys(files).filter((k) => /^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort()[0]; if (!sheet) throw new Error('Planilha vazia');
+  const doc = dom(await ler(sheet)); const rows = [];
+  for (const r of doc.getElementsByTagName('row')) { const row = [];
+    for (const c of r.getElementsByTagName('c')) { const ref = c.getAttribute('r') || ''; const col = ref.replace(/\d+/g,'').split('').reduce((s,ch) => s*26 + ch.charCodeAt(0)-64, 0) - 1; const t = c.getAttribute('t'); const v = c.getElementsByTagName('v')[0]?.textContent;
+      row[col >= 0 ? col : row.length] = t === 's' ? ss[+v] : (t === 'inlineStr' ? [...c.getElementsByTagName('t')].map((x)=>x.textContent).join('') : (v ?? '')); }
+    rows.push(Array.from(row, (x) => x ?? '')); }
+  return rows;
+}
+async function importar(file){
+  const res = $('#importRes'); res.textContent = 'Lendo…';
+  try {
+    let registros = [];
+    if (/\.json$/i.test(file.name)) { const j = JSON.parse(await file.text()); registros = Array.isArray(j) ? j : (j.imoveis || []); registros = registros.map((x) => x.id_unico && x.fonte !== 'importacao' ? {...mapearRegistro(x), ...x, fonte:'importacao', link_verificado:false} : mapearRegistro(x)); }
+    else { const rows = /\.xlsx$/i.test(file.name) ? await lerXLSX(await file.arrayBuffer()) : parseCSV(await file.text()); const cab = rows.shift() || []; registros = rows.map((r) => mapearRegistro(Object.fromEntries(cab.map((c,i) => [c, r[i]])))); }
+    const validos = registros.filter((r) => r.preco > 0 && r.url_anuncio && safeUrl(r.url_anuncio));
+    const descart = registros.length - validos.length;
+    const mapa = new Map(S.importados.map((x) => [x.id_unico, x])); validos.forEach((x) => mapa.set(x.id_unico, x));
+    S.importados = [...mapa.values()]; await idb.set('importados', S.importados);
+    res.innerHTML = `<b>${num(validos.length)}</b> anúncios importados (link não verificado). ${descart ? `${num(descart)} linhas descartadas por falta de preço ou URL individual.` : ''}`;
+    S.view = 'importados'; render();
+  } catch (e) { res.textContent = 'Erro ao importar: ' + e.message; }
+}
+function renderImportados(){
+  const lista = S.importados;
+  $('#view').innerHTML = `<div class="panel"><h3>Importados (${num(lista.length)}) — links não verificados</h3><p class="hint">Estes anúncios vieram de importação manual e ainda não foram conferidos pelo coletor, por isso ficam separados da busca principal.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn pri" id="btnEnviarImport" ${lista.length?'':'disabled'}>Enviar para verificação</button><button type="button" class="btn" id="btnLimparImport" ${lista.length?'':'disabled'}>Apagar importados</button></div></div>
+  ${lista.length ? `<div class="tw"><table><thead><tr><th>Imobiliária</th><th>Tipo</th><th>Bairro</th><th>Preço</th><th>Área</th><th>Link</th></tr></thead><tbody>${lista.slice(0,500).map((a) => `<tr><td>${esc(a.imobiliaria)}</td><td>${esc(TIPOS[a.tipo]||a.tipo)}</td><td>${esc(a.bairro||'—')}</td><td class="num">${brl(a.preco)}</td><td class="num">${num(area(a),1)}</td><td><a href="${esc(safeUrl(a.url_anuncio))}" target="_blank" rel="noopener noreferrer">abrir</a> <span class="nver">não verificado</span></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Nenhum anúncio importado.</div>'}`;
+}
+
+// ------------------------- exportação -------------------------
+const COLS = [['id_unico','ID'],['imobiliaria','Imobiliária'],['codigo_anuncio','Código'],['finalidade','Finalidade'],['tipo','Tipo'],['cidade','Cidade'],['bairro','Bairro'],['preco','Preço'],['preco_m2','R$/m²'],['area_construida','Área construída/privativa'],['area_total','Área total'],['quartos','Quartos'],['suites','Suítes'],['banheiros','Banheiros'],['vagas','Vagas'],['condominio','Condomínio'],['iptu','IPTU'],['url_anuncio','Link do anúncio'],['link_verificado','Link verificado'],['primeira_deteccao','Primeira detecção'],['grupo_id','Grupo (duplicados)']];
+function linhasExport(){ return R.itens.map((a) => COLS.map(([k]) => a[k] ?? '')); }
+function baixar(blob, nome){ const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); }
+function exportCSV(){ const rows = [COLS.map((c) => c[1]), ...linhasExport()]; const csv = rows.map((r) => r.map((v) => { const s = typeof v === 'number' ? String(v).replace('.',',') : String(v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; }).join(';')).join('\r\n'); baixar(new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8'}), `radar-joinville-${new Date().toISOString().slice(0,10)}.csv`); toast(`${num(R.itens.length)} anúncios exportados (CSV).`); }
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return (u8) => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = t[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }; })();
+function zip(files){ const enc = new TextEncoder(); const parts = []; const central = []; let off = 0;
+  for (const [name, txt] of files) { const nm = enc.encode(name), data = enc.encode(txt), crc = CRC(data);
+    const h = new DataView(new ArrayBuffer(30)); h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true); h.setUint32(14,crc,true); h.setUint32(18,data.length,true); h.setUint32(22,data.length,true); h.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(h.buffer), nm, data);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint32(16,crc,true); c.setUint32(20,data.length,true); c.setUint32(24,data.length,true); c.setUint16(28,nm.length,true); c.setUint32(42,off,true);
+    central.push(new Uint8Array(c.buffer), nm); off += 30 + nm.length + data.length; }
+  const csz = central.reduce((s,x) => s + x.length, 0); const e = new DataView(new ArrayBuffer(22)); e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,csz,true); e.setUint32(16,off,true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}); }
+function exportXLSX(){
+  const x = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
+  const col = (i) => { let s = ''; i++; while (i) { const m = (i-1) % 26; s = String.fromCharCode(65+m) + s; i = Math.floor((i-1)/26); } return s; };
+  const rows = [COLS.map((c) => c[1]), ...linhasExport()];
+  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rows.map((r,ri) => `<row r="${ri+1}">${r.map((v,ci) => typeof v === 'number' && Number.isFinite(v) ? `<c r="${col(ci)}${ri+1}"><v>${v}</v></c>` : `<c r="${col(ci)}${ri+1}" t="inlineStr"><is><t>${x(v)}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`;
+  const blob = zip([
+    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Imoveis" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+    ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'],
+    ['xl/worksheets/sheet1.xml', sheet]]);
+  baixar(blob, `radar-joinville-${new Date().toISOString().slice(0,10)}.xlsx`); toast(`${num(R.itens.length)} anúncios exportados (XLSX).`);
+}
+
+// ------------------------- GitHub (atualizar, enviar) -------------------------
+const gh = (path, opt={}) => fetch(`https://api.github.com/repos/${S.cfg.owner}/${S.cfg.repo}/${path}`, {...opt, headers:{'Accept':'application/vnd.github+json', ...(S.cfg.token?{'Authorization':'Bearer '+S.cfg.token}:{}), ...(opt.headers||{})}});
+async function apiRaw(path){ const r = await gh('contents/'+path, {headers:{'Accept':'application/vnd.github.raw+json'}}); if (!r.ok) throw new Error('API '+r.status); return r.json(); }
+function b64utf8(s){ const bytes = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i+0x8000)); return btoa(bin); }
+async function putArquivoSeguro(path, conteudo, msg){
+  let sha; const g = await gh('contents/'+path); if (g.ok) sha = (await g.json()).sha;
+  const r = await gh('contents/'+path, {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message:msg, content:b64utf8(conteudo), sha})});
+  if (!r.ok) throw new Error('GitHub respondeu ' + r.status + (r.status===403||r.status===404?' (verifique o token e as permissões)':''));
+}
+async function atualizarAgora(){
+  const btn = $('#btnAtualizar');
+  if (!S.cfg.owner || !S.cfg.repo) { toast('Configure usuário e repositório do GitHub em ⚙.'); $('#dlgConfig').showModal(); return; }
+  const antes = S.dados.gerado_em;
+  if (S.cfg.token) {
+    btn.disabled = true; btn.textContent = '⟳ Disparando…';
+    try {
+      const r = await gh('actions/workflows/coleta.yml/dispatches', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ref:'main'})});
+      if (r.status !== 204) throw new Error('GitHub respondeu ' + r.status);
+      toast('Coleta iniciada. Leva alguns minutos; o painel recarrega sozinho ao terminar.', 7000);
+      const t0 = Date.now();
+      while (Date.now() - t0 < 6*3600e3) {
+        await new Promise((res) => setTimeout(res, 20000));
+        const rr = await gh('actions/runs?per_page=1&event=workflow_dispatch'); const run = rr.ok ? (await rr.json()).workflow_runs?.[0] : null;
+        btn.textContent = `⟳ ${run ? ({queued:'Na fila',in_progress:'Coletando',completed:'Concluído'}[run.status] || run.status) : 'Aguardando'}…`;
+        if (run && run.status === 'completed' && Date.parse(run.created_at) >= t0 - 60000) { await carregar(true); toast(run.conclusion === 'success' ? 'Dados atualizados.' : 'A coleta terminou com problemas; veja a aba Saúde das fontes e o log.'); break; }
+      }
+    } catch (e) { toast('Não foi possível disparar: ' + e.message, 7000); }
+    btn.disabled = false; btn.textContent = '⟳ Atualizar agora';
+  } else {
+    window.open(`https://github.com/${S.cfg.owner}/${S.cfg.repo}/actions/workflows/coleta.yml`, '_blank', 'noopener');
+    toast('Na página do GitHub, clique em “Run workflow”. O painel verifica novos dados a cada 30 s por até 1 h.', 9000);
+    btn.disabled = true; let n = 0;
+    const iv = setInterval(async () => { n++; btn.textContent = `⟳ Aguardando dados… (${n})`;
+      try { const d = await fetchJSON('data/imoveis.json'); if (d.gerado_em && d.gerado_em !== antes) { clearInterval(iv); btn.disabled = false; btn.textContent = '⟳ Atualizar agora'; await carregar(); toast('Dados atualizados.'); } } catch {}
+      if (n >= 120) { clearInterval(iv); btn.disabled = false; btn.textContent = '⟳ Atualizar agora'; } }, 30000);
+  }
+}
+
+// ------------------------- buscas salvas / URL -------------------------
+function renderBuscas(){
+  const ks = Object.keys(S.buscas);
+  $('#listaBuscas').innerHTML = ks.length ? ks.map((k) => `<div class="src"><button type="button" class="btn" style="flex:1;text-align:left" data-busca="${esc(k)}">${esc(k)}</button><button type="button" class="btn" data-delbusca="${esc(k)}" aria-label="Excluir busca ${esc(k)}">✕</button></div>`).join('') : '<span class="hint">Nenhuma busca salva.</span>';
+}
+function salvarNaURL(){ try { const f = lerFiltros(); const limpo = Object.fromEntries(Object.entries(f).filter(([,v]) => v != null && v !== '' && v !== false && !(Array.isArray(v) && !v.length))); history.replaceState(null, '', '#' + encodeURIComponent(JSON.stringify({...limpo, v:S.view}))); } catch {} }
+function aplicarDaURL(){ try { if (location.hash.length > 3) { const f = JSON.parse(decodeURIComponent(location.hash.slice(1))); setFiltros(f); if (f.v) S.view = f.v; } } catch {} }
+
+// ------------------------- fontes (config) -------------------------
+function renderListaFontes(){
+  $('#listaFontes').innerHTML = listaFontes().map((f, i) => `<div class="src"><span>${esc(f.nome)} <span class="hint">${esc(f.tipo_fonte==='portal'?'portal':(f.site||'sem site'))}</span></span><button type="button" class="btn" data-rmfonte="${i}" aria-label="Remover ${esc(f.nome)}" style="min-height:30px">${f.ativo===false?'reativar':'desativar'}</button></div>`).join('');
+}
+
+// ------------------------- eventos -------------------------
+let deb; const reRender = () => { clearTimeout(deb); deb = setTimeout(() => { S.limite = 48; S.pagTabela = 0; render(); }, 180); };
+$('#filtros').addEventListener('input', (e) => { if (e.target.id === 'fBairroBusca') { const q = norm(e.target.value); $$('#fBairros label').forEach((l) => l.style.display = l.dataset.n.includes(q) ? '' : 'none'); return; } if (e.target.id === 'nomeBusca') return; reRender(); });
+$('#ordem').addEventListener('change', reRender);
+$('#tabs').addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (!t) return; S.view = t.dataset.v; render(); });
+$('#view').addEventListener('click', async (e) => {
+  const fav = e.target.closest('[data-fav]'); if (fav) { const id = fav.dataset.fav; S.fav.has(id) ? S.fav.delete(id) : S.fav.add(id); LS.set('fav', [...S.fav]); fav.setAttribute('aria-pressed', String(S.fav.has(id))); if (fav.textContent.trim().length === 1 && S.view === 'tabela') fav.textContent = S.fav.has(id) ? '★' : '☆'; return; }
+  if (e.target.id === 'maisCards') { S.limite += 48; renderCards(); return; }
+  if (e.target.id === 'pgAnt') { S.pagTabela--; renderTabela(); return; }
+  if (e.target.id === 'pgProx') { S.pagTabela++; renderTabela(); return; }
+  if (e.target.id === 'btnLimparImport') { if (confirm('Apagar todos os importados deste aparelho?')) { S.importados = []; await idb.set('importados', []); render(); } return; }
+  if (e.target.id === 'btnEnviarImport') {
+    if (!S.cfg.token) { toast('Configure o token em ⚙ para enviar ao repositório. Sem token, os importados ficam só neste aparelho.', 7000); return; }
+    try { await putArquivoSeguro('data/importados.json', JSON.stringify({imoveis:S.importados}), 'Importação manual pelo painel'); toast('Enviado. O coletor verificará os links na próxima execução.'); } catch (er) { toast('Falha ao enviar: ' + er.message, 7000); }
+  }
+});
+$('#btnLimpar').addEventListener('click', () => { setFiltros({}); S.centro = null; $('#centroInfo').textContent = 'Sem centro definido.'; reRender(); });
+$('#btnFiltros').addEventListener('click', () => $('#filtros').classList.add('open'));
+$('#btnFecharFiltros').addEventListener('click', () => $('#filtros').classList.remove('open'));
+$('#btnCentro').addEventListener('click', () => { S.definindoCentro = true; if (S.view !== 'mapa') { S.view = 'mapa'; render(); } toast('Clique no mapa para definir o centro da busca.'); $('#filtros').classList.remove('open'); });
+$('#btnMinhaLoc').addEventListener('click', () => { if (!navigator.geolocation) return toast('Localização indisponível neste navegador.'); navigator.geolocation.getCurrentPosition((p) => definirCentro([p.coords.latitude, p.coords.longitude]), () => toast('Não foi possível obter sua localização.')); });
+$('#btnSalvarBusca').addEventListener('click', () => { const n = $('#nomeBusca').value.trim(); if (!n) return toast('Dê um nome à busca.'); S.buscas[n] = lerFiltros(); LS.set('buscas', S.buscas); $('#nomeBusca').value = ''; renderBuscas(); toast('Busca salva.'); });
+$('#listaBuscas').addEventListener('click', (e) => { const b = e.target.closest('[data-busca]'); if (b) { setFiltros(S.buscas[b.dataset.busca]); reRender(); return; } const d = e.target.closest('[data-delbusca]'); if (d) { delete S.buscas[d.dataset.delbusca]; LS.set('buscas', S.buscas); renderBuscas(); } });
+$('#btnCSV').addEventListener('click', exportCSV);
+$('#btnXLSX').addEventListener('click', exportXLSX);
+$('#btnImportar').addEventListener('click', () => { $('#importRes').textContent = ''; $('#dlgImport').showModal(); });
+$('#arqImport').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) importar(f); e.target.value = ''; });
+$('#btnTema').addEventListener('click', () => { const h = document.documentElement; const dark = h.dataset.theme ? h.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; h.dataset.theme = dark ? 'light' : 'dark'; LS.set('tema', h.dataset.theme); });
+$('#btnAtualizar').addEventListener('click', atualizarAgora);
+$('#btnConfig').addEventListener('click', () => { $('#cfgOwner').value = S.cfg.owner||''; $('#cfgRepo').value = S.cfg.repo||''; $('#cfgToken').value = S.cfg.token||''; renderListaFontes(); $('#dlgConfig').showModal(); });
+$('#cfgSalvar').addEventListener('click', () => { S.cfg = {owner:$('#cfgOwner').value.trim(), repo:$('#cfgRepo').value.trim(), token:$('#cfgToken').value.trim()}; LS.set('cfg', S.cfg); toast('Configurações salvas neste aparelho.'); });
+$('#cfgLimparToken').addEventListener('click', () => { S.cfg.token = ''; $('#cfgToken').value = ''; LS.set('cfg', S.cfg); toast('Token removido.'); });
+$('#btnAddFonte').addEventListener('click', () => {
+  const nome = $('#novaNome').value.trim(), site = safeUrl($('#novaSite').value.trim()), creci = $('#novaCreci').value.trim();
+  if (!nome || !site) return toast('Informe nome e site (https://…).');
+  const lista = [...listaFontes()]; const id = norm(nome).replace(/[^a-z0-9]+/g,'').slice(0,24) || ('f'+Date.now());
+  if (lista.some((f) => f.id === id)) return toast('Já existe uma fonte com esse nome.');
+  lista.push({id, nome, tipo_fonte:'imobiliaria', site, creci:creci||null, ativo:true, urls_listagem:[], padrao_url_imovel:null});
+  S.fontesLocais = lista; LS.set('fontesLocais', lista); $('#novaNome').value = $('#novaSite').value = $('#novaCreci').value = ''; renderListaFontes(); toast('Adicionada neste aparelho. Envie ao repositório para entrar na coleta.');
+});
+$('#listaFontes').addEventListener('click', (e) => { const b = e.target.closest('[data-rmfonte]'); if (!b) return; const lista = listaFontes().map((f) => ({...f})); const f = lista[+b.dataset.rmfonte]; f.ativo = f.ativo === false; S.fontesLocais = lista; LS.set('fontesLocais', lista); renderListaFontes(); });
+$('#btnEnviarFontes').addEventListener('click', async () => {
+  if (!S.fontesLocais) return toast('Nenhuma alteração local.');
+  if (!S.cfg.token) return toast('Configure o token para enviar.');
+  try { await putArquivoSeguro('fontes.json', JSON.stringify({...S.fontes, atualizado_em:new Date().toISOString().slice(0,10), fontes:S.fontesLocais}, null, 2), 'Fontes atualizadas pelo painel'); S.fontes.fontes = S.fontesLocais; S.fontesLocais = null; LS.set('fontesLocais', null); toast('Lista de fontes enviada.'); } catch (er) { toast('Falha: ' + er.message, 7000); }
+});
+root.addEventListener('click', (e) => { const c = e.target.closest('[data-close]'); if (c) c.closest('dialog').close(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#filtros').classList.remove('open'); });
+const tema = LS.get('tema', null); if (tema) document.documentElement.dataset.theme = tema;
+
+carregar();
+})();
+</script>
+</body>
+</html>
