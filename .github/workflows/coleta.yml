@@ -1,0 +1,50 @@
+name: Coleta de imóveis
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"      # a cada 6 horas (horário UTC)
+  workflow_dispatch: {}          # botão "Run workflow" e botão "Atualizar agora" do painel
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coleta
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Testes do coletor (sites simulados)
+        run: node tests/teste-coletor.mjs
+
+      - name: Navegador automatizado (somente se USAR_NAVEGADOR = true)
+        if: ${{ vars.USAR_NAVEGADOR == 'true' }}
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Coletar
+        env:
+          USAR_NAVEGADOR: ${{ vars.USAR_NAVEGADOR }}
+          REPO_URL: https://github.com/${{ github.repository }}
+          TEMPO_MAX_MIN: "300"
+        run: node collector/coletor.mjs
+
+      - name: Publicar dados
+        if: always()
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Coleta $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase --autostash || true
+          git push
