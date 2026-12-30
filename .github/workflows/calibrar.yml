@@ -1,0 +1,28 @@
+name: Calibrar fonte
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "Endereço do site da imobiliária (https://...)"
+        required: true
+      listagem:
+        description: "(Opcional) Endereço de uma página de listagem de imóveis do site"
+        required: false
+
+jobs:
+  calibrar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Analisar site
+        run: node collector/calibrar.mjs "${{ github.event.inputs.site }}" "${{ github.event.inputs.listagem }}" | tee resultado.txt
+      - name: Resumo
+        run: |
+          echo '### Resultado da calibração' >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          cat resultado.txt >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
