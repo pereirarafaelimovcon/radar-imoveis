@@ -1,26 +1,26 @@
-[2026-12-30T23:36:17.970Z] Início — 35 fontes, 0 anúncios anteriores
-[2026-12-30T23:36:17.974Z] ▶ Anagê Imóveis
-[2026-12-30T23:36:17.975Z] ▶ Imobiliária Borba
-[2026-12-30T23:36:17.975Z] ▶ Galeria Imóveis
-[2026-12-30T23:36:17.975Z] ▶ Otto House
-[2026-12-30T23:36:17.975Z] ▶ Imoville
-[2026-12-30T23:36:17.975Z] ▶ Zibell Imóveis
-[2026-12-30T23:36:24.529Z] ■ Anagê Imóveis: Sem anúncios — 0 anúncios, 0 em quarentena, 0 erros
-[2026-12-30T23:36:24.529Z] ▶ Casarão Imóveis
-[2026-12-30T23:36:28.305Z] ■ Galeria Imóveis: Bloqueado — 0 anúncios, 0 em quarentena, 2 erros
-[2026-12-30T23:36:28.305Z] ▶ Sobrado Imóveis
-[2026-12-30T23:36:42.202Z] ■ Sobrado Imóveis: Bloqueado — 0 anúncios, 0 em quarentena, 2 erros
-[2026-12-30T23:36:42.203Z] ▶ Perfil Imóveis Joinville
-[2026-12-30T23:36:50.351Z] ■ Perfil Imóveis Joinville: Sem anúncios — 0 anúncios, 0 em quarentena, 0 erros
-[2026-12-30T23:36:50.351Z] ▶ Príncipe Imóveis
-[2026-12-30T23:37:48.428Z] ■ Imobiliária Borba: Bloqueado — 0 anúncios, 0 em quarentena, 3 erros
-[2026-12-30T23:37:48.429Z] ▶ Joinllar Imóveis
-[2026-12-30T23:37:49.383Z] ■ Joinllar Imóveis: Bloqueado — 0 anúncios, 0 em quarentena, 2 erros
-[2026-12-30T23:37:49.383Z] ▶ Triângulo Imóveis
-[2026-12-30T23:37:55.064Z] ■ Triângulo Imóveis: Sem anúncios — 0 anúncios, 0 em quarentena, 0 erros
-[2026-12-30T23:52:44.932Z] ■ Imoville: OK — 269 anúncios, 3 em quarentena, 0 erros
-[2026-12-30T23:53:35.251Z] ■ Casarão Imóveis: OK — 288 anúncios, 6 em quarentena, 0 erros
-[2026-12-30T23:59:03.911Z] ■ Príncipe Imóveis: OK — 270 anúncios, 16 em quarentena, 0 erros
-[2026-12-31T00:03:01.694Z] ■ Zibell Imóveis: OK — 432 anúncios, 16 em quarentena, 0 erros
-[2026-12-31T00:05:14.514Z] ■ Otto House: OK — 399 anúncios, 80 em quarentena, 0 erros
-[2026-12-31T00:08:01.426Z] Fim — 1009 anúncios, 5/12 fontes OK, 31.7 min
+[2026-12-31T01:16:20.111Z] Início — 35 fontes, 1009 anúncios anteriores
+[2026-12-31T01:16:20.117Z] ▶ Anagê Imóveis
+[2026-12-31T01:16:20.117Z] ▶ Imobiliária Borba
+[2026-12-31T01:16:20.117Z] ▶ Galeria Imóveis
+[2026-12-31T01:16:20.117Z] ▶ Otto House
+[2026-12-31T01:16:20.117Z] ▶ Imoville
+[2026-12-31T01:16:20.117Z] ▶ Zibell Imóveis
+[2026-12-31T01:16:28.105Z] ■ Anagê Imóveis: Sem anúncios — 0 anúncios, 0 em quarentena, 0 erros
+[2026-12-31T01:16:28.105Z] ▶ Casarão Imóveis
+[2026-12-31T01:16:31.153Z] ■ Galeria Imóveis: Bloqueado — 0 anúncios, 0 em quarentena, 2 erros
+[2026-12-31T01:16:31.153Z] ▶ Sobrado Imóveis
+[2026-12-31T01:16:40.228Z] ■ Imoville: OK — 269 anúncios, 3 em quarentena, 0 erros
+[2026-12-31T01:16:40.228Z] ▶ Perfil Imóveis Joinville
+[2026-12-31T01:16:41.335Z] ■ Sobrado Imóveis: Bloqueado — 0 anúncios, 0 em quarentena, 2 erros
+[2026-12-31T01:16:41.335Z] ▶ Príncipe Imóveis
+[2026-12-31T01:16:47.051Z] ■ Perfil Imóveis Joinville: Sem anúncios — 0 anúncios, 0 em quarentena, 0 erros
+[2026-12-31T01:16:47.051Z] ▶ Joinllar Imóveis
+[2026-12-31T01:16:49.031Z] ■ Joinllar Imóveis: Bloqueado — 0 anúncios, 0 em quarentena, 2 erros
+[2026-12-31T01:16:49.031Z] ▶ Triângulo Imóveis
+[2026-12-31T01:16:55.973Z] ■ Triângulo Imóveis: Sem anúncios — 0 anúncios, 0 em quarentena, 0 erros
+[2026-12-31T01:17:01.891Z] ■ Casarão Imóveis: OK — 288 anúncios, 6 em quarentena, 0 erros
+[2026-12-31T01:17:30.501Z] ■ Zibell Imóveis: OK — 432 anúncios, 16 em quarentena, 0 erros
+[2026-12-31T01:17:45.586Z] ■ Imobiliária Borba: Bloqueado — 0 anúncios, 0 em quarentena, 3 erros
+[2026-12-31T01:18:12.917Z] ■ Otto House: Erro — 0 anúncios, 11 em quarentena, 1 erros
+[2026-12-31T01:37:44.691Z] ■ Príncipe Imóveis: OK — 270 anúncios, 16 em quarentena, 0 erros
+[2026-12-31T01:37:44.838Z] Fim — 1009 anúncios, 4/12 fontes OK, 21.4 min
